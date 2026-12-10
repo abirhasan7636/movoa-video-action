@@ -1,0 +1,50 @@
+name: 'Movoa AI Video Generator'
+author: 'Movoa'
+description: 'Unlimited AI video generator with sound: generate text-to-video or photo-to-video clips via Movoa Remote MCP in GitHub Actions.'
+branding:
+  icon: 'video'
+  color: 'purple'
+
+inputs:
+  api-key:
+    description: 'Movoa API key (store in repository secrets as MOVOA_API_KEY)'
+    required: true
+  prompt:
+    description: 'Scene prompt describing subject, camera movement, and sound cues'
+    required: true
+  model:
+    description: 'Model ID: minimax-h3, seedance-2-5, veo-3-1-fast, seedance-2, seedance-2-fast, seedance-2-mini'
+    required: false
+    default: 'minimax-h3'
+  image-url:
+    description: 'Optional public HTTPS image URL to animate as the opening frame (photo-to-video)'
+    required: false
+    default: ''
+  duration:
+    description: 'Clip duration in seconds'
+    required: false
+    default: '5'
+  resolution:
+    description: 'Output resolution (480p, 720p, or 768p depending on model)'
+    required: false
+    default: '480p'
+  aspect-ratio:
+    description: 'Aspect ratio: 16:9, 9:16, or 1:1'
+    required: false
+    default: '16:9'
+  poll:
+    description: 'Whether to poll check_status until the video URL is ready (true/false)'
+    required: false
+    default: 'true'
+
+outputs:
+  run-id:
+    description: 'Movoa generation run ID'
+  status:
+    description: 'Final or submitted run status'
+  video-url:
+    description: 'Downloadable video URL when poll=true and render succeeds'
+
+runs:
+  using: 'node20'
+  main: 'index.mjs'
